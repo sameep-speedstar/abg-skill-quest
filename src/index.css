@@ -1,0 +1,768 @@
+:root {
+  --accent: #6b6bc4;
+  --bg: #f0eeea;
+  --card: #faf9f7;
+  --ink: #2a2838;
+  --muted: #5e5a6e;
+  --border: #d8d4cf;
+  --radius: 1rem;
+  font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.app-root {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 2.5rem;
+}
+
+.page.home .hero {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow {
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
+  margin: 0 0 0.5rem;
+  font-weight: 800;
+}
+
+.lead {
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.comfort-settings {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+  background: var(--card);
+}
+
+.comfort-settings legend {
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0 0.25rem;
+}
+
+.comfort-settings.compact {
+  padding: 0.4rem 0.6rem;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+
+.comfort-settings.compact legend {
+  display: none;
+}
+
+.comfort-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.35rem 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.comfort-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+
+.session-timer {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1.25rem;
+  margin: 0 auto 1rem;
+}
+
+.session-timer.nudge {
+  border-color: var(--accent);
+}
+
+.app-root:not(.reduce-motion) .session-timer.nudge {
+  animation: gentle-pulse 3s ease-in-out infinite;
+}
+
+.session-timer.done {
+  border-color: #6aab9e;
+}
+
+.timer-digits {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.timer-label,
+.timer-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@keyframes gentle-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.reduce-motion .session-timer.nudge,
+.reduce-motion .quest-card,
+.reduce-motion .quest-card:active {
+  animation: none !important;
+  transform: none !important;
+}
+
+.accent-pick {
+  text-align: center;
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.swatches {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.swatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  cursor: pointer;
+}
+
+.swatch.active {
+  border-color: var(--ink);
+  outline: 2px solid var(--card);
+  outline-offset: 1px;
+}
+
+.quest-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.quest-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(42, 40, 56, 0.04);
+  transition: border-color 0.15s ease;
+}
+
+.app-root:not(.reduce-motion) .quest-card:active {
+  transform: scale(0.99);
+  transition: transform 0.12s ease;
+}
+
+.quest-card.done {
+  border-color: #b8d9d1;
+}
+
+.quest-emoji {
+  font-size: 1.75rem;
+}
+
+.quest-card h2 {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.quest-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.quest-meta {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.badge {
+  display: block;
+  margin-top: 0.5rem;
+  font-weight: 700;
+  color: #4a8f82;
+  font-size: 0.9rem;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  min-height: 3rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.btn-soft {
+  background: #eae8e4;
+  color: var(--ink);
+}
+
+.btn-skip {
+  width: auto;
+  min-height: auto;
+  padding: 0.5rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-option {
+  background: var(--card);
+  border: 1px solid var(--border);
+  width: 100%;
+  text-align: left;
+  margin-bottom: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+}
+
+.btn-option.selected {
+  border-color: var(--accent);
+  background: #f3f2fa;
+}
+
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 2rem);
+}
+
+.game-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.game-head .back-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.prompt {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.hint-box,
+.reveal-box {
+  background: #f5f3ed;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.success-pop {
+  color: #3d7a6d;
+  font-weight: 700;
+}
+
+.try-again {
+  color: #9a5a52;
+  font-weight: 700;
+}
+
+.win-banner,
+.calm-win {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 1rem;
+  background: #f3f2fa;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.gentle-celebration {
+  background: #f3f2fa;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.gentle-celebration p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.maze-grid {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1rem 0;
+}
+
+.maze-cell {
+  aspect-ratio: 1;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.maze-cell.fog {
+  background: #e8e6e2;
+  opacity: 0.9;
+}
+
+.maze-cell.player {
+  outline: 2px solid var(--accent);
+}
+
+.d-pad {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.d-pad-row {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.d-pad button {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.home-foot {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+.stickers {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.sticker-row {
+  font-size: 1.35rem;
+}
+
+.page.welcome .profile-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.profile-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.profile-card {
+  flex: 1;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.profile-name {
+  display: block;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.profile-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.profile-form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.profile-form h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.field input {
+  font: inherit;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  min-height: 3rem;
+}
+
+.form-error {
+  color: #9a5a52;
+  font-weight: 700;
+}
+
+.grown-up-link {
+  display: block;
+  margin: 0 auto;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-mini {
+  min-height: auto;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.switch-kid {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.briefing-list {
+  margin: 0.75rem 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.briefing-list li {
+  margin-bottom: 0.35rem;
+}
+
+.nest-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.nest-btn {
+  width: 100%;
+}
+
+.maze-how-to {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.maze-how-to summary {
+  font-weight: 700;
+  cursor: pointer;
+  list-style-position: outside;
+}
+
+.maze-how-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.maze-how-list li {
+  margin-bottom: 0.45rem;
+}
+
+.maze-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.35rem 0 0.75rem;
+}
+
+.maze-legend span {
+  white-space: nowrap;
+}
+
+.maze-onboarding {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+.maze-move-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.65rem 1.1rem;
+  margin: 0.75rem 0 1rem;
+  box-shadow: 0 2px 10px rgba(42, 40, 56, 0.06);
+}
+
+.maze-move-hud-tight {
+  border-color: #8a6f4e;
+  background: #f8f3eb;
+}
+
+.maze-move-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.maze-move-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.maze-move-value strong {
+  font-weight: 800;
+}
+
+.maze-move-sep {
+  margin: 0 0.15rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.maze-move-budget {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.maze-move-hud-tight .maze-move-value strong {
+  color: #6b4f2e;
+}
+
+.reduce-motion .maze-move-hud-tight {
+  /* calm emphasis only — color/background, no animation */
+}
+
+.repair-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.repair-role-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+}
+
+.repair-role-badge.active {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: #f3f2fa;
+}
+
+.repair-your-job {
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.repair-scene {
+  font-size: 2.5rem;
+  text-align: center;
+  margin: 0.25rem 0;
+  line-height: 1.2;
+}
+
+.repair-what {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.repair-what-label {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.repair-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.repair-opt-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.repair-safe {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+}
+
+.news-card-text {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.game-opening-hook {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+
+.story-scene {
+  background: #f4f3ef;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.story-scene p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.quest-theme {
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0.15rem 0;
+  font-size: 0.9rem;
+}
+
+.what-to-do-now {
+  margin-top: 0.35rem;
+}
+
+.decision-prompt {
+  font-weight: 600;
+}
+
+.how-to-list {
+  margin: 0.5rem 0 0 1.1rem;
+  padding: 0;
+  line-height: 1.45;
+}
+
+.win-block {
+  margin-bottom: 1rem;
+}
+
+.sticker-line {
+  font-size: 1.1rem;
+  margin: 0.35rem 0 0;
+}
+
+.d-pad button {
+  min-height: 3rem;
+  min-width: 3rem;
+}
+
+.nest-btn {
+  min-height: 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-timer.nudge,
+  .quest-card:active {
+    animation: none !important;
+    transform: none !important;
+  }
+}
